@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="utf-8" />
+    <title>Kamaryut Wards Map</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.css" />
+    <style>
+        html,
+        body {
+            height: 100%;
+            margin: 0;
+            padding: 0;
+        }
+
+        #map {
+            height: 100%;
+            width: 100%;
+        }
+    </style>
+</head>
+
+<body>
+    <div id="map"></div>
+
+    <!-- Leaflet JS -->
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.js"></script>
+    <script>
+        // Initialize the map
+        var map = L.map('map');
+
+        // Add OSM Tile Layer
+        L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            maxZoom: 19,
+            attribution: '&copy; OpenStreetMap contributors'
+        }).addTo(map);
+
+        // Kamaryut Wards GeoJSON (replace with full coordinates)
+        var kamaryutGeoJSON = {
+            "type": "FeatureCollection",
+            "features": [
+                {
+                    "type": "Feature",
+                    "properties": { "WARD": "No (1) Ward" },
+                    "geometry": {
+                        "type": "Polygon",
+                        "coordinates": [[[96.13695, 16.77729], [96.13739, 16.77753], [96.13773, 16.77753], [96.13695, 16.77729]]]
+                    }
+                },
+                {
+                    "type": "Feature",
+                    "properties": { "WARD": "No (2) Ward" },
+                    "geometry": {
+                        "type": "Polygon",
+                        "coordinates": [[[96.13943, 16.77509], [96.13949, 16.77753], [96.14088, 16.77747], [96.13943, 16.77509]]]
+                    }
+                }
+                // Add all other wards here
+            ]
+        };
+
+        // Add GeoJSON to map
+        var wardLayer = L.geoJSON(kamaryutGeoJSON, {
+            onEachFeature: function (feature, layer) {
+                if (feature.properties && feature.properties.WARD) {
+                    layer.bindPopup("Ward: " + feature.properties.WARD);
+                }
+            },
+            style: {
+                color: "blue",
+                weight: 2,
+                fillColor: "cyan",
+                fillOpacity: 0.3
+            }
+        }).addTo(map);
+
+        // Zoom map to the GeoJSON bounds
+        map.fitBounds(wardLayer.getBounds());
+    </script>
+</body>
+
+</html>
